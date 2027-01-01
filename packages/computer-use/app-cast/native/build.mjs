@@ -49,7 +49,11 @@ function buildWindows() {
   const scratch = mkdtempSync(resolve(tmpdir(), 'dsh-app-cast-'))
   const output = resolve(bin, 'dsh-app-cast-helper.exe')
   run('cl', [
+    // Newer MSVC releases (including GitHub's windows-2025 image) reject the
+    // SDK's experimental coroutine header by default. The header is still
+    // required by the SDK, so silence that specific deprecation check.
     '/nologo', '/std:c++17', '/EHsc', '/MD', '/O2', '/utf-8', '/D_WIN32_WINNT=0x0A00',
+    '/D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS',
     '/I' + dirname(resolve(sdkRoot, sdk.header)), resolve(root, 'windows/Main.cpp'),
     '/Fe' + output, ...inputs,
     '/link', 'windowsapp.lib', 'd3d11.lib', 'd3dcompiler.lib', 'dxgi.lib', 'user32.lib', 'advapi32.lib', 'bcrypt.lib',

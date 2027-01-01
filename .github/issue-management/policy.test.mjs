@@ -156,54 +156,30 @@ const reviewedPull = (labels) => ({
   issues: new Map([[2, { priority: null }]]),
 })
 
-test('keeps only Bug, Feature, and Task Issue templates with used frontmatter', () => {
+// This fork only owns the Linux packaging layer. Upstream Bug, Feature, and Task
+// reports are routed to the upstream discussions by the contact links below.
+test('keeps only the Linux packaging Issue form and disables blank issues', () => {
   const directory = new URL('../ISSUE_TEMPLATE/', import.meta.url)
-  assert.deepEqual(readdirSync(directory).sort(), ['bug.md', 'config.yml', 'feature.md', 'task.md'])
+  assert.deepEqual(readdirSync(directory).sort(), ['bug_report.yml', 'config.yml'])
 
-  for (const file of ['bug.md', 'feature.md', 'task.md']) {
-    const source = readFileSync(new URL(file, directory), 'utf8')
-    const frontmatter = source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? ''
-    const keys = frontmatter
-      .split('\n')
-      .filter(Boolean)
-      .map((line) => line.slice(0, line.indexOf(':')))
-      .sort()
-    assert.deepEqual(keys, ['about', 'name', 'type'], file)
-    assert.match(source, /^## /m, file)
-    assert.match(source, /<!-- [^\n]+ -->/, file)
-    assert.doesNotMatch(source, /<details\b/i, file)
-  }
-  assert.equal(
-    readFileSync(new URL('config.yml', directory), 'utf8'),
-    'blank_issues_enabled: false\n',
-  )
+  const config = readFileSync(new URL('config.yml', directory), 'utf8')
+  assert.match(config, /^blank_issues_enabled: false$/m)
+  assert.match(config, /deepseek-ai\/deepseek-harness\/discussions/)
+  assert.match(config, /shenmo7192\/deepseek-harness-linux\/discussions/)
 })
 
-test('keeps Feature Issues limited to motivation and behavior', () => {
+test('keeps the Linux packaging Issue form focused on install details', () => {
   const source = readFileSync(
-    new URL('../ISSUE_TEMPLATE/feature.md', import.meta.url),
+    new URL('../ISSUE_TEMPLATE/bug_report.yml', import.meta.url),
     'utf8',
   )
-  assert.deepEqual(
-    [...source.matchAll(/^## .+$/gm)].map(([heading]) => heading),
-    ['## Motivation', '## Behavior'],
-  )
-})
-
-test('keeps Bug Issues limited to the problem report', () => {
-  const source = readFileSync(new URL('../ISSUE_TEMPLATE/bug.md', import.meta.url), 'utf8')
-  assert.deepEqual(
-    [...source.matchAll(/^## .+$/gm)].map(([heading]) => heading),
-    ['## Summary', '## Reproduction', '## Current behavior', '## Expected behavior', '## Environment'],
-  )
-})
-
-test('keeps Task Issues limited to summary and deliverables', () => {
-  const source = readFileSync(new URL('../ISSUE_TEMPLATE/task.md', import.meta.url), 'utf8')
-  assert.deepEqual(
-    [...source.matchAll(/^## .+$/gm)].map(([heading]) => heading),
-    ['## Summary', '## Deliverables'],
-  )
+  assert.match(source, /^name: Linux packaging bug$/m)
+  assert.match(source, /^description: Report an install, launch, update, or packaging problem$/m)
+  for (const field of ['version', 'install', 'distro', 'problem', 'logs', 'checks']) {
+    assert.match(source, new RegExp(`^\\s+id: ${field}$`, 'm'))
+  }
+  assert.match(source, /`SHA256SUMS\.txt`/)
+  assert.doesNotMatch(source, /<details\b/i)
 })
 
 test('keeps the pull request template aligned with the dsh-pr-description skill', () => {
