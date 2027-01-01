@@ -3,17 +3,17 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write README.md
 /:
-  en: 1f66ae893511e6f6
-  zh: d5cf61836abec9c0
+  en: 60b445c086619b74
+  zh: f5cc187cac3445ea
 /deepseek-harness-for-linux:
-  en: c0a2714a625fed85
-  zh: 6c55f94b50acac61
+  en: fc9463725c88765e
+  zh: c70ff6669ca819e2
 /deepseek-harness-for-linux/why-this-repo:
   en: b5840b227a3a6d17
   zh: 5b198a994da9ccb2
 /deepseek-harness-for-linux/install:
-  en: 27200ed0b1251b2e
-  zh: e899d1989b7edd58
+  en: ebdb58b11f1084bc
+  zh: 65f797560cfc424a
 /deepseek-harness-for-linux/updates:
   en: 04579169e66f3ad0
   zh: 2081472cd3f0c8e8
@@ -21,11 +21,11 @@
   en: 5b9be9844acacddc
   zh: 0029bab30f4f527b
 /deepseek-harness-for-linux/platform-support:
-  en: 504bd37198b09152
-  zh: 716f3edb63cbe5a9
+  en: eb06b943bb38c711
+  zh: 8961c3bf1f1eac2a
 /deepseek-harness-for-linux/build-from-source:
-  en: 0ec52ec77be1c406
-  zh: 1345be177ddca0ea
+  en: 36a8406e33725bad
+  zh: ee7f9b1e919e3785
 /deepseek-harness-for-linux/syncing-with-upstream:
   en: d3a9c4504bcb57fd
   zh: d59353adef5ec676

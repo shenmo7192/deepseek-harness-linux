@@ -40,6 +40,8 @@
 curl -fsSL https://github.com/shenmo7192/deepseek-harness-linux/releases/latest/download/install-linux.sh | bash
 ```
 
+<a id="run"></a>
+
 然后运行 `deepseek-harness`，或从应用菜单打开 **DeepSeek Harness**。
 
 也可以从 [Releases](https://github.com/shenmo7192/deepseek-harness-linux/releases) 手动安装：
@@ -97,6 +99,8 @@ arm64 版本单独发布为 `v<version>-arm64`，并使用复制到 x64 release 
 - Office 文档转换使用 WASM 引擎，因为上游没有发布 Linux 原生 LibreOfficeKit 包。
 - 更新器只向前更新。如需回退到旧版本，请下载对应 tag 并重新安装。
 
+<a id="run-from-source"></a>
+
 ## 从源码构建
 
 要求：Linux x64、Node 24.9+、pnpm 11、git。
@@ -112,6 +116,8 @@ pnpm --filter @deepseek-ai/dsh-desktop run package:linux:x64 -- --unsigned
 ```
 
 产物位于 `apps/desktop/.desktop-build/targets/linux-x64/unsigned-artifacts/`。
+
+构建完成后，可在此检出中运行 `pnpm dsh web` 启动 Web UI。
 
 ## 与上游同步
 

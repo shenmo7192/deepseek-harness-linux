@@ -40,6 +40,8 @@ One command (installs to `~/.local`):
 curl -fsSL https://github.com/shenmo7192/deepseek-harness-linux/releases/latest/download/install-linux.sh | bash
 ```
 
+<a id="run"></a>
+
 Then run `deepseek-harness` or open **DeepSeek Harness** from your application menu.
 
 Manual options, from [Releases](https://github.com/shenmo7192/deepseek-harness-linux/releases):
@@ -97,6 +99,8 @@ arm64 builds are published as a separate `v<version>-arm64` release and use the 
 - Office conversion uses the WASM engine because upstream publishes no native Linux LibreOfficeKit package.
 - The updater only moves forward. To go back to an older release, download that tag and reinstall it.
 
+<a id="run-from-source"></a>
+
 ## Build from source
 
 Requirements: Linux x64, Node 24.9+, pnpm 11, git.
@@ -112,6 +116,8 @@ pnpm --filter @deepseek-ai/dsh-desktop run package:linux:x64 -- --unsigned
 ```
 
 Artifacts land in `apps/desktop/.desktop-build/targets/linux-x64/unsigned-artifacts/`.
+
+To start the Web UI from this checkout after building, run `pnpm dsh web`.
 
 ## Syncing with upstream
 
