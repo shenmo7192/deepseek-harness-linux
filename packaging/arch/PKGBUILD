@@ -19,8 +19,8 @@ source=("deepseek-harness.png::https://raw.githubusercontent.com/shenmo7192/deep
 source_x86_64=("deepseek-harness-${_version}-linux-x86_64-unsigned.AppImage::https://github.com/shenmo7192/deepseek-harness-linux/releases/download/${_tag}/deepseek-harness-${_version}-linux-x86_64-unsigned.AppImage")
 source_aarch64=("deepseek-harness-${_version}-linux-arm64-unsigned.AppImage::https://github.com/shenmo7192/deepseek-harness-linux/releases/download/${_tag}/deepseek-harness-${_version}-linux-arm64-unsigned.AppImage")
 sha256sums=('249e9ab25a248b7587775e8ae8208ad403ec4bc097b7d8575322b28b56a23775')
-sha256sums_x86_64=('8eeedf01ac78b11de1c54cc57e0a137541ef4ea313befc5f49c3033ef4c14923')
-sha256sums_aarch64=('e313b5db672b5b4d461fa3e61bb3936c4b26eef983e8011dc52131c1ace66572')
+sha256sums_x86_64=('0a77da9c43f17c7d47e91aa4d1cf4c408ac302ea5d79ff184fca7fb8f33fc0ee')
+sha256sums_aarch64=('cb010699f94e4f94a82bd839472ca3626188a6f3c5a1049a3e15c6aa15916f4b')
 
 package() {
   local appimage
