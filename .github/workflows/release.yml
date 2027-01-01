@@ -32,18 +32,7 @@ jobs:
   dependencies:
     name: Dependency layout
     # Persistent runners accept only trusted, credential-free rehearsals.
-    runs-on: >-
-      ${{ vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-4vcpu-ubuntu-2404'
-        || vars.DSH_CI_FAILOVER_LINUX == 'selfhosted'
-        && github.repository == 'deepseek-harness/deepseek-harness'
-        && github.actor != 'dependabot[bot]'
-        && ((github.event_name == 'push' && github.ref == 'refs/heads/master')
-          || (github.event_name == 'pull_request'
-            && github.event.pull_request.head.repo.full_name == github.repository
-            && github.event.pull_request.head.repo.fork == false
-            && github.event.pull_request.user.login != 'dependabot[bot]'))
-        && fromJSON('["self-hosted", "linux", "x64", "vm-backup"]')
-        || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -104,18 +93,7 @@ jobs:
     # Persistent runners accept only trusted, credential-free rehearsals.
     # Outside pull requests the build also runs the Host aggregate check, which
     # needs more memory than a standard runner has.
-    runs-on: >-
-      ${{ vars.DSH_CI_FAILOVER_LINUX == 'selfhosted'
-        && github.repository == 'deepseek-harness/deepseek-harness'
-        && github.actor != 'dependabot[bot]'
-        && ((github.event_name == 'push' && github.ref == 'refs/heads/master')
-          || (github.event_name == 'pull_request'
-            && github.event.pull_request.head.repo.full_name == github.repository
-            && github.event.pull_request.head.repo.fork == false
-            && github.event.pull_request.user.login != 'dependabot[bot]'))
-        && fromJSON('["self-hosted", "linux", "x64", "vm-backup"]')
-        || github.event_name == 'pull_request' && 'ubuntu-24.04'
-        || 'dsh-ubuntu-24-04-8core' }}
+    runs-on: ubuntu-24.04
     steps:
       # One commit is enough: the release steps read the working tree, not Git history or tags.
       - uses: actions/checkout@v7.0.1

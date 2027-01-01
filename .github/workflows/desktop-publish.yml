@@ -80,7 +80,7 @@ jobs:
 
   prepare:
     needs: route
-    runs-on: [self-hosted, '${{ needs.route.outputs.runner }}']
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     outputs:
       route: ${{ steps.local.outputs.route }}
@@ -134,7 +134,7 @@ jobs:
     name: Publish ${{ needs.prepare.outputs.label }}
     needs: [route, prepare]
     if: needs.prepare.outputs.channels-requested == 'true'
-    runs-on: [self-hosted, '${{ needs.route.outputs.runner }}']
+    runs-on: ubuntu-24.04
     environment: ${{ needs.prepare.outputs.deployment-environment }}
     concurrency:
       group: desktop-publish-${{ needs.route.outputs.runner }}-${{ needs.prepare.outputs.preset }}
@@ -188,7 +188,7 @@ jobs:
   upload-website-installer:
     needs: [route, prepare, publish]
     if: ${{ !cancelled() && inputs.upload_website && needs.prepare.result == 'success' && needs.prepare.outputs.preset != 'test' && (needs.publish.result == 'success' || (needs.publish.result == 'skipped' && needs.prepare.outputs.channels-requested == 'false')) }}
-    runs-on: [self-hosted, '${{ needs.route.outputs.runner }}']
+    runs-on: ubuntu-24.04
     environment: desktop-production
     timeout-minutes: 60
     concurrency:
@@ -232,7 +232,7 @@ jobs:
   purge-website-installer:
     needs: [route, prepare, upload-website-installer]
     if: ${{ !cancelled() && inputs.upload_website && needs.prepare.outputs.preset != 'test' && needs.upload-website-installer.result == 'success' }}
-    runs-on: [self-hosted, '${{ needs.route.outputs.runner }}']
+    runs-on: ubuntu-24.04
     environment: desktop-production
     timeout-minutes: 60
     concurrency:

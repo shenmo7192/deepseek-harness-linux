@@ -69,7 +69,7 @@ jobs:
       attempt: ${{ steps.retained.outputs.attempt }}
       version: ${{ steps.settings.outputs.version }}
       mode: ${{ steps.settings.outputs.mode }}
-    runs-on: [self-hosted, macOS, ARM64, dsh-mac-package-trial]
+    runs-on: macos-latest
     timeout-minutes: 180
     defaults:
       run:
@@ -186,7 +186,7 @@ jobs:
 
   upload-artifact:
     needs: package
-    runs-on: [self-hosted, '${{ needs.package.outputs.runner }}']
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       DESKTOP_RETAINED_DIRECTORY: ${{ needs.package.outputs.directory }}

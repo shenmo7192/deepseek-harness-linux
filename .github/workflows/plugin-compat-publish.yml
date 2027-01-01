@@ -61,7 +61,7 @@ jobs:
       contents: read
       actions: read
     # Only the in-house pool reaches the plugin index and its GitLab.
-    runs-on: [self-hosted, linux, x64, vm-backup]
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: deepseek-harness/deepseek-harness-check/plugin-compat@master

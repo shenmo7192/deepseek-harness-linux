@@ -53,7 +53,7 @@ jobs:
       group: ci4web-package
       queue: max
       cancel-in-progress: false
-    runs-on: [self-hosted, Linux, X64, dsh-linux-package]
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Check runner and available memory
@@ -70,7 +70,7 @@ jobs:
       group: ci4web-package
       queue: max
       cancel-in-progress: false
-    runs-on: [self-hosted, Linux, X64, dsh-linux-package]
+    runs-on: ubuntu-24.04
     outputs:
       directory: ${{ steps.retained.outputs.directory }}
       runner: ${{ steps.retained.outputs.runner }}
@@ -153,7 +153,7 @@ jobs:
     permissions:
       contents: read
     needs: package
-    runs-on: [self-hosted, '${{ needs.package.outputs.runner }}']
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       DESKTOP_RETAINED_DIRECTORY: ${{ needs.package.outputs.directory }}

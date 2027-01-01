@@ -27,7 +27,7 @@ jobs:
   serial-linux-selfhosted:
     if: github.ref == 'refs/heads/master'
     name: serial / linux (self-hosted standby)
-    runs-on: [self-hosted, linux, x64, vm-backup]
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -83,7 +83,7 @@ jobs:
   serial-windows:
     if: github.ref == 'refs/heads/master'
     name: serial / windows (self-hosted standby)
-    runs-on: [self-hosted, dsh-win-ci, windows]
+    runs-on: windows-2025
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7.0.1

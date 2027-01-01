@@ -15,7 +15,7 @@ jobs:
   runtime:
     name: Submit runtime build
     # Reuse the existing in-house Mac runner for access to the internal API.
-    runs-on: [self-hosted, macOS, ARM64, dsh-mac-package-trial]
+    runs-on: macos-latest
     timeout-minutes: 10
     outputs:
       build-id: ${{ steps.submit.outputs.build-id }}
@@ -108,7 +108,7 @@ jobs:
 
   delivery:
     needs: [runtime, cua-helper-macos, cua-helper-windows, wait-arm]
-    runs-on: [self-hosted, macOS, ARM64, dsh-mac-package-trial]
+    runs-on: macos-latest
     timeout-minutes: 190
     steps:
       - name: Wait for runtime and publish helper delivery

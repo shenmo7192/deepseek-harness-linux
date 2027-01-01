@@ -74,7 +74,7 @@ jobs:
       attempt: ${{ steps.retained.outputs.attempt }}
       version: ${{ steps.settings.outputs.version }}
       mode: ${{ steps.settings.outputs.mode }}
-    runs-on: dsh-win-package-trial
+    runs-on: windows-2025
     timeout-minutes: 120
     defaults:
       run:
@@ -236,7 +236,7 @@ jobs:
       run:
         shell: pwsh
     needs: package
-    runs-on: [self-hosted, '${{ needs.package.outputs.runner }}']
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       PACKAGE_CACHE_NAMESPACE: ${{ inputs.cache_namespace }}
