@@ -209,6 +209,25 @@ jobs:
             gh issue close "$existing" --repo "$GH_REPO" --comment "Upstream sync to ${{ steps.upstream.outputs.tag }} succeeded: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           fi
 
+      - name: Disable upstream-only workflows in this fork
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          # Upstream workflows that depend on the upstream repository's secrets,
+          # runners, or external reusable workflows cannot run on the fork.
+          # Keep the full upstream CI suite and the Linux release pipeline active.
+          gh api --paginate "repos/$GH_REPO/actions/workflows?per_page=100" --jq '.workflows[] | [.id, .path, .state] | @tsv' |
+          while IFS=$'\t' read -r id path state; do
+            [ "$state" = "active" ] || continue
+            case "$path" in
+              .github/workflows/api-map-master.yml|.github/workflows/dsh-internal-release.yml|.github/workflows/desktop-publish.yml|.github/workflows/desktop-rollout.yml|.github/workflows/plugin-compat-publish.yml|.github/workflows/release-publish.yml|.github/workflows/release-vendor-publish.yml|.github/workflows/linux-package.yml|.github/workflows/windows-package.yml|.github/workflows/windows-arm64-package.yml|.github/workflows/macos-package.yml|.github/workflows/macos-intel-package.yml|.github/workflows/cua-helper-package-macos.yml|.github/workflows/cua-helper-package-windows.yml|.github/workflows/dsh-linux-arm-runtime.yml|.github/workflows/oracle-release.yml)
+                gh api -X PUT "repos/$GH_REPO/actions/workflows/$id/disable" >/dev/null
+                echo "disabled upstream-only workflow $path"
+                ;;
+            esac
+          done
+
       - name: Keep scheduled workflows enabled
         if: steps.compare.outputs.needed != 'true'
         run: |
