@@ -22,7 +22,7 @@
 
 本 fork 保留完整的上游 CI 套件。少数上游专用工作流依赖上游 secret、自有 runner 或外部 reusable workflow，因此在 fork 中禁用：内部发布、Linux 之外的软件包发布、签名发布和 API map 发布。同步工作流会在每次合并上游后重新禁用这些工作流，同时保持主 CI 套件和 Linux 发布流水线启用。当没有更新的上游发布时，每小时运行会确认两个 release 的资产完整且已发布；缺失、草稿或不完整的 release 只会重新派发受影响的构建。
 
-其余工作流保留上游的 runner 选择逻辑，但会先读取仓库变量 `DSH_CI_HOSTED_LINUX` 和 `DSH_CI_HOSTED_WINDOWS`。将它们设为 GitHub 托管标签（`ubuntu-24.04` 和 `windows-2025`），原本需要上游自有 runner 或 Blacksmith 池的任务就会在 GitHub 上运行。内部金丝雀仍保持启用，但通过 `DSH_CI_INTERNAL_CANARY=off` 暂停。
+其余工作流保留上游的 runner 选择逻辑，但会先读取仓库变量 `DSH_CI_HOSTED_LINUX` 和 `DSH_CI_HOSTED_WINDOWS`。将它们设为 GitHub 托管标签（`ubuntu-24.04` 和 `windows-2025`），原本需要上游自有 runner 或 Blacksmith 池的任务就会在 GitHub 上运行。内部金丝雀仍保持启用，但通过 `DSH_CI_INTERNAL_CANARY=off` 暂停。如果 GitHub 托管 runner 需要使用较慢的基准校准档位，请设置 `DSH_BENCH_RUNNER_PROFILE=internal`。
 
 工作流还会大约每月写入 `.github/keepalive`。该提交可防止 GitHub 在仓库 60 天无活动后禁用定时工作流。
 

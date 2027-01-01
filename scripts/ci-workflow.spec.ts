@@ -998,7 +998,7 @@ describe('CI workflow', () => {
     expect(JSON.stringify(node24Bench.steps)).not.toContain('DSH_CI_FAILOVER_LINUX')
     expect(node24Bench.steps).toContainEqual({
       name: 'Run performance benchmarks',
-      env: { DSH_GATE_VERBOSE: '1' },
+      env: { DSH_BENCH_RUNNER_PROFILE: '${{ vars.DSH_BENCH_RUNNER_PROFILE }}', DSH_GATE_VERBOSE: '1' },
       run: 'pnpm run check:ci:bench-prebuilt',
     })
     expect(windowsAggregate.needs).not.toContain('serial-windows')
@@ -1206,7 +1206,7 @@ describe('CI workflow', () => {
     expect(benchmark['timeout-minutes']).toBe(20)
     expect(benchmark.steps).toContainEqual({
       name: 'Run performance benchmarks',
-      env: { DSH_GATE_VERBOSE: '1' },
+      env: { DSH_BENCH_RUNNER_PROFILE: '${{ vars.DSH_BENCH_RUNNER_PROFILE }}', DSH_GATE_VERBOSE: '1' },
       run: 'pnpm run check:ci:bench-prebuilt',
     })
     expect(steps[index('Download build output')]).toMatchObject({ uses: 'actions/download-artifact@v8.0.1', with: { name: 'build-output' } })
@@ -3628,6 +3628,8 @@ describe('Internal CI canary workflow', () => {
     const runBench = bench.steps.filter(isRecord).find(step => step.name === 'Run performance benchmarks')
     expect(runBench?.env).toMatchObject({ DSH_BENCH_RUNNER_PROFILE: 'internal' })
     const primaryBench = workflowJob(loadWorkflow('.github/workflows/ci.yml'), 'node-24-bench')
-    expect(JSON.stringify(primaryBench)).not.toContain('DSH_BENCH_RUNNER_PROFILE')
+    if (!Array.isArray(primaryBench.steps)) throw new TypeError('node-24-bench must define steps')
+    const runPrimaryBench = primaryBench.steps.filter(isRecord).find(step => step.name === 'Run performance benchmarks')
+    expect(runPrimaryBench?.env).toMatchObject({ DSH_BENCH_RUNNER_PROFILE: '${{ vars.DSH_BENCH_RUNNER_PROFILE }}' })
   })
 })

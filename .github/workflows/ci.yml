@@ -578,6 +578,7 @@ jobs:
 
       - name: Run performance benchmarks
         env:
+          DSH_BENCH_RUNNER_PROFILE: ${{ vars.DSH_BENCH_RUNNER_PROFILE }}
           DSH_GATE_VERBOSE: '1'
         run: pnpm run check:ci:bench-prebuilt
 
