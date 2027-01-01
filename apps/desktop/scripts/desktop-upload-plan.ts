@@ -15,23 +15,13 @@ import {
   resolveDesktopAutoUpdateConfig,
   resolveDesktopUploadConfig,
 } from '@deepseek-ai/dsh-desktop-publisher/desktop-auto-update-environment.mjs'
-import { desktopTargetBuildPaths } from './desktop-build-paths.mjs'
+import { desktopTargetBuildPaths, desktopTargetPlatform } from './desktop-build-paths.mjs'
 import { validateDesktopBuildVersion } from './desktop-build-version.mjs'
 
 export type { DesktopUploadArtifact, DesktopUploadPlan } from '@deepseek-ai/dsh-desktop-publisher/desktop-upload-types.ts'
 
 const APP_ROOT = resolve(import.meta.dirname, '..')
 const REPOSITORY_ROOT = resolve(APP_ROOT, '..', '..')
-const TARGETS = {
-  'mac-arm64': { platform: 'darwin', arch: 'arm64' },
-  'mac-x64': { platform: 'darwin', arch: 'x64' },
-  'linux-x64': { platform: 'linux', arch: 'x64' },
-  'linux-arm64': { platform: 'linux', arch: 'arm64' },
-  'win-x64': { platform: 'win32', arch: 'x64' },
-} as const satisfies Record<DesktopPackageTargetName, {
-  readonly platform: NodeJS.Platform
-  readonly arch: string
-}>
 
 /** Filesystem and environment inputs used to validate one upload. */
 export interface DesktopUploadPlanOptions {
@@ -165,10 +155,7 @@ export async function createDesktopUploadPlan(
   options: DesktopUploadPlanOptions = {},
 ): Promise<DesktopUploadPlan> {
   if (targetName === 'linux-arm64') throw new Error('desktop upload: linux-arm64 publishes from its own workflow')
-  const target = TARGETS[targetName]
-  if (target === undefined) {
-    throw new Error(`desktop upload: unsupported target ${String(targetName)}`)
-  }
+  const target = desktopTargetPlatform(targetName)
   const update = resolveDesktopUploadConfig(options.environment ?? process.env, target.platform, target.arch)
   const release = await validateDesktopUploadFiles(targetName, options)
   return { ...release, bucket: update.bucket, secretIdEnvName: update.secretIdEnvName, secretKeyEnvName: update.secretKeyEnvName }
@@ -182,7 +169,7 @@ export async function createDesktopUploadPlan(
  */
 export async function validateDesktopUploadFiles(targetName: DesktopPackageTargetName, options: DesktopUploadPlanOptions) {
   if (targetName === 'linux-arm64') throw new Error('desktop upload: linux-arm64 publishes from its own workflow')
-  const target = TARGETS[targetName]
+  const target = desktopTargetPlatform(targetName)
   const environment = options.environment ?? process.env
   const repositoryRoot = options.repositoryRoot ?? REPOSITORY_ROOT
   const appRoot = options.appRoot ?? APP_ROOT
@@ -194,9 +181,6 @@ export async function validateDesktopUploadFiles(targetName: DesktopPackageTarge
   }
 
   const update = resolveDesktopAutoUpdateConfig(environment, target.platform, target.arch)
-  if (target.platform === 'linux' && (update.environment !== 'test' || update.channel !== 'nightly' || options.latest || (options.packagedChannel ?? 'nightly') !== 'nightly')) {
-    throw new Error('desktop upload: Linux supports only the test nightly feed')
-  }
   const buildRecord = await jsonFile(
     join(artifactsRoot, desktopBuildRecordFilename(targetName)),
     `${targetName} package completion record`,
@@ -212,9 +196,9 @@ export async function validateDesktopUploadFiles(targetName: DesktopPackageTarge
       error instanceof Error ? error.message : String(error)}`)
   }
   const expectedPackagedChannel = options.packagedChannel ?? update.channel
-  if (target.platform === 'linux' && (buildRecord.channel !== 'nightly' || buildRecord.dirty !== false
+  if (target.platform === 'linux' && (buildRecord.channel !== expectedPackagedChannel || buildRecord.dirty !== false
     || typeof buildRecord.commit !== 'string' || !/^[a-f0-9]{40}$/u.test(buildRecord.commit))) {
-    throw new Error('desktop upload: Linux completion record must identify a clean nightly build commit')
+    throw new Error('desktop upload: Linux completion record must identify a clean build commit for the packaged channel')
   }
   if (buildRecord.schemaVersion !== 1
     || buildRecord.target !== targetName
