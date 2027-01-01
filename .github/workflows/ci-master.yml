@@ -185,7 +185,11 @@ jobs:
     # platform's blacksmith failover value the tiers Blacksmith offers (up to
     # 32 vCPU) move onto their Blacksmith equivalents, while the 64/96-core
     # rows keep the fleet labels because Blacksmith has no such tier.
-    runs-on: windows-2025
+    runs-on: >-
+      ${{ matrix.platform == 'linux' && vars.DSH_CI_HOSTED_LINUX || matrix.platform == 'windows' && vars.DSH_CI_HOSTED_WINDOWS || (matrix.platform == 'linux' && vars.DSH_CI_FAILOVER_LINUX == 'blacksmith'
+            || matrix.platform == 'windows' && vars.DSH_CI_FAILOVER_WINDOWS == 'blacksmith')
+          && matrix.blacksmith
+          || matrix.runner }}
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -195,17 +199,17 @@ jobs:
           - platform: linux
             cores: '4'
             runner: dsh-ubuntu-24-04-4core
-            blacksmith: ubuntu-24.04
+            blacksmith: blacksmith-4vcpu-ubuntu-2404
             workload: typecheck
           - platform: linux
             cores: '8'
-            runner: ubuntu-24.04
-            blacksmith: ubuntu-24.04
+            runner: dsh-ubuntu-24-04-8core
+            blacksmith: blacksmith-8vcpu-ubuntu-2404
             workload: typecheck
           - platform: linux
             cores: '16'
-            runner: ubuntu-24.04
-            blacksmith: ubuntu-24.04
+            runner: dsh-ubuntu-24-04-16core
+            blacksmith: blacksmith-16vcpu-ubuntu-2404
             workload: typecheck
           - platform: linux
             cores: '32'
@@ -229,13 +233,13 @@ jobs:
             workload: production-site
           - platform: windows
             cores: '8'
-            runner: windows-2025
-            blacksmith: windows-2025
+            runner: dsh-windows-2025-8core
+            blacksmith: blacksmith-8vcpu-windows-2025
             workload: production-site
           - platform: windows
             cores: '16'
-            runner: windows-2025
-            blacksmith: windows-2025
+            runner: dsh-windows-2025-16core
+            blacksmith: blacksmith-16vcpu-windows-2025
             workload: production-site
           - platform: windows
             cores: '32'
@@ -294,7 +298,11 @@ jobs:
     # platform's blacksmith failover value the tiers Blacksmith offers (up to
     # 32 vCPU) move onto their Blacksmith equivalents, while the 64/96-core
     # rows keep the fleet labels because Blacksmith has no such tier.
-    runs-on: windows-2025
+    runs-on: >-
+      ${{ matrix.platform == 'linux' && vars.DSH_CI_HOSTED_LINUX || matrix.platform == 'windows' && vars.DSH_CI_HOSTED_WINDOWS || (matrix.platform == 'linux' && vars.DSH_CI_FAILOVER_LINUX == 'blacksmith'
+            || matrix.platform == 'windows' && vars.DSH_CI_FAILOVER_WINDOWS == 'blacksmith')
+          && matrix.blacksmith
+          || matrix.runner }}
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -304,17 +312,17 @@ jobs:
           - platform: linux
             cores: '4'
             runner: dsh-ubuntu-24-04-4core
-            blacksmith: ubuntu-24.04
+            blacksmith: blacksmith-4vcpu-ubuntu-2404
             workers: '4'
           - platform: linux
             cores: '8'
-            runner: ubuntu-24.04
-            blacksmith: ubuntu-24.04
+            runner: dsh-ubuntu-24-04-8core
+            blacksmith: blacksmith-8vcpu-ubuntu-2404
             workers: '8'
           - platform: linux
             cores: '16'
-            runner: ubuntu-24.04
-            blacksmith: ubuntu-24.04
+            runner: dsh-ubuntu-24-04-16core
+            blacksmith: blacksmith-16vcpu-ubuntu-2404
             workers: '16'
           - platform: linux
             cores: '32'
@@ -338,13 +346,13 @@ jobs:
             workers: '2'
           - platform: windows
             cores: '8'
-            runner: windows-2025
-            blacksmith: windows-2025
+            runner: dsh-windows-2025-8core
+            blacksmith: blacksmith-8vcpu-windows-2025
             workers: '2'
           - platform: windows
             cores: '16'
-            runner: windows-2025
-            blacksmith: windows-2025
+            runner: dsh-windows-2025-16core
+            blacksmith: blacksmith-16vcpu-windows-2025
             workers: '2'
           - platform: windows
             cores: '32'

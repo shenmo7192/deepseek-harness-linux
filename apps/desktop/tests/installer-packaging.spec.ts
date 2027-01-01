@@ -20,10 +20,14 @@ vi.mock('node:fs/promises', async importOriginal => ({
 }))
 
 describe('installer preparation preserves application dependencies', () => {
-  it('stages a local Linux AppImage with a named executable and no publish provider', async () => {
+  it('stages the Linux package set with a named executable and the fork publish provider', async () => {
     const { createElectronBuilderConfig } = await import('../scripts/electron-builder-config.mjs')
     const config = createElectronBuilderConfig({ DSH_DESKTOP_APP_ID: 'com.deepseek.harness', DSH_DESKTOP_UNSIGNED: '1' }, 'linux', 'x64')
-    expect(config).toMatchObject({ toolsets: { appimage: '1.0.3' }, linux: { syncDesktopName: true, target: ['AppImage'], executableName: 'deepseek-harness', executableArgs: [] }, publish: null })
+    expect(config).toMatchObject({
+      toolsets: { appimage: '1.0.3' },
+      linux: { syncDesktopName: true, target: ['AppImage', 'deb', 'tar.gz', 'rpm'], executableName: 'deepseek-harness', executableArgs: [] },
+      publish: [{ provider: 'github', owner: 'shenmo7192', repo: 'deepseek-harness-linux', releaseType: 'draft' }],
+    })
     expect(config.files).toContainEqual(expect.objectContaining({ to: 'dsh' }))
     expect(config.files).toContainEqual(expect.objectContaining({ to: 'dsh/node_modules' }))
     expect(config.extraResources).not.toContainEqual(expect.objectContaining({ to: 'dsh' }))

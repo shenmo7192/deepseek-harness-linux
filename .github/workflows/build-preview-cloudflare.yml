@@ -53,7 +53,9 @@ jobs:
     # script check) after the Typert pass. Publishing is best effort: transport,
     # Access, and comment failures warn instead of failing the check. The Host
     # aggregate check needs more memory than a standard runner has.
-    runs-on: ubuntu-24.04
+    runs-on: >-
+      ${{ vars.DSH_CI_HOSTED_LINUX || vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-4vcpu-ubuntu-2404'
+          || 'dsh-ubuntu-24-04-8core' }}
     name: cloudflare pages preview
     steps:
       # The pull_request checkout is the merge commit; depth 2 brings its first

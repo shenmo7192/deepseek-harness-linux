@@ -37,7 +37,13 @@ jobs:
       fail-fast: false
       matrix:
         os: [linux, macos]
-    runs-on: ${{ matrix.os == 'macos' && 'macos-latest' || 'ubuntu-24.04' }}
+    runs-on: >-
+      ${{ matrix.os == 'macos' && 'macos-latest'
+          || vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-4vcpu-ubuntu-2404'
+          || vars.DSH_CI_FAILOVER_LINUX == 'selfhosted'
+          && github.event.pull_request.user.login != 'dependabot[bot]'
+          && fromJSON('["self-hosted", "linux", "x64", "vm-backup"]')
+          || 'ubuntu-latest' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7.0.1
@@ -72,7 +78,7 @@ jobs:
   # 'selfhosted' (repo Settings → Actions → Variables; writer-manageable
   # repository state — not PR-editable, no merge required) retargets them
   # all onto the in-house
-  # ubuntu-24.04 pool and re-running the failed jobs is the entire switch —
+  # vm-backup pool and re-running the failed jobs is the entire switch —
   # see .agents/notes/implemented/process/2026-07-26-ci-failover-runbook.md.
   # Setting the variable to 'blacksmith' instead routes the same jobs onto
   # Blacksmith's hosted runners sized per workload (see
@@ -81,7 +87,12 @@ jobs:
   # separate DSH_CI_FAILOVER_WINDOWS switch live in ci-windows.yml.
   node-24:
     if: *validate
-    runs-on: ubuntu-24.04
+    runs-on: >-
+      ${{ vars.DSH_CI_HOSTED_LINUX || vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-8vcpu-ubuntu-2404'
+          || vars.DSH_CI_FAILOVER_LINUX == 'selfhosted'
+          && github.event.pull_request.user.login != 'dependabot[bot]'
+          && fromJSON('["self-hosted", "linux", "x64", "vm-backup"]')
+          || 'dsh-ubuntu-24-04-16core' }}
     name: node 24 / static
     env:
       # Shared hosts expose host CPUs, not an isolated allocation.
@@ -177,7 +188,12 @@ jobs:
     if: &full >-
       (github.event_name == 'pull_request' && (!github.event.pull_request.draft || github.run_attempt > 1))
       || (github.event_name == 'push' && github.ref == 'refs/heads/master')
-    runs-on: ubuntu-24.04
+    runs-on: >-
+      ${{ vars.DSH_CI_HOSTED_LINUX || vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-8vcpu-ubuntu-2404'
+          || vars.DSH_CI_FAILOVER_LINUX == 'selfhosted'
+          && github.event.pull_request.user.login != 'dependabot[bot]'
+          && fromJSON('["self-hosted", "linux", "x64", "vm-backup"]')
+          || 'dsh-ubuntu-24-04-16core' }}
     # Shard one also runs the uninstrumented heavy suites. The shared and
     # default hosted pools retain their two-worker limit.
     strategy:
@@ -312,7 +328,12 @@ jobs:
   node-24-coverage-report:
     needs: node-24-coverage
     if: *full
-    runs-on: ubuntu-24.04
+    runs-on: >-
+      ${{ vars.DSH_CI_HOSTED_LINUX || vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-8vcpu-ubuntu-2404'
+          || vars.DSH_CI_FAILOVER_LINUX == 'selfhosted'
+          && github.event.pull_request.user.login != 'dependabot[bot]'
+          && fromJSON('["self-hosted", "linux", "x64", "vm-backup"]')
+          || 'dsh-ubuntu-24-04-8core' }}
     name: node 24 / coverage report
     steps:
       # Runner cleanup owns tool caches and fixtures, including cancelled runs.
@@ -389,7 +410,12 @@ jobs:
   # type-aware rules read them.
   node-24-lint:
     if: *validate
-    runs-on: ubuntu-24.04
+    runs-on: >-
+      ${{ vars.DSH_CI_HOSTED_LINUX || vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-8vcpu-ubuntu-2404'
+          || vars.DSH_CI_FAILOVER_LINUX == 'selfhosted'
+          && github.event.pull_request.user.login != 'dependabot[bot]'
+          && fromJSON('["self-hosted", "linux", "x64", "vm-backup"]')
+          || 'dsh-ubuntu-24-04-16core' }}
     name: node 24 / lint
     env:
       # Shared hosts expose host CPUs, not an isolated allocation.
@@ -455,7 +481,9 @@ jobs:
   node-24-bench:
     needs: node-24-build
     if: *validate
-    runs-on: ubuntu-24.04
+    runs-on: >-
+      ${{ vars.DSH_CI_HOSTED_LINUX || vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-4vcpu-ubuntu-2404'
+          || 'ubuntu-24.04' }}
     strategy:
       fail-fast: false
       matrix:
@@ -522,7 +550,7 @@ jobs:
           zstd -dc -T0 "$archive" | tar -xmf -
           test -f apps/cli/lib/bin.js && test -f apps/web/dist/index.html && test -f .dsh-build/client-build-environment.json
 
-      # node-24-build can run on another pool (ubuntu-24.04 under self-hosted
+      # node-24-build can run on another pool (vm-backup under self-hosted
       # failover) while the benchmarks stay on hosted Linux, so the restored
       # Node-API addon is loaded here and rebuilt on this runner if it fails.
       - name: Rebuild the native addon if the restored one does not load
@@ -578,7 +606,9 @@ jobs:
   node-24-bench-report:
     needs: node-24-bench
     if: ${{ !cancelled() && (github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/master')) }}
-    runs-on: ubuntu-24.04
+    runs-on: >-
+      ${{ vars.DSH_CI_HOSTED_LINUX || vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2404'
+          || 'ubuntu-latest' }}
     name: node 24 / benchmark report
     steps:
       - uses: actions/checkout@v7.0.1
@@ -621,7 +651,12 @@ jobs:
   # instead of rebuilding.
   node-24-build:
     if: *validate
-    runs-on: ubuntu-24.04
+    runs-on: >-
+      ${{ vars.DSH_CI_HOSTED_LINUX || vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-16vcpu-ubuntu-2404'
+          || vars.DSH_CI_FAILOVER_LINUX == 'selfhosted'
+          && github.event.pull_request.user.login != 'dependabot[bot]'
+          && fromJSON('["self-hosted", "linux", "x64", "vm-backup"]')
+          || 'dsh-ubuntu-24-04-16core' }}
     name: node 24 / build
     env:
       # Shared hosts expose host CPUs, not an isolated allocation.
@@ -730,7 +765,12 @@ jobs:
   node-24-typecheck-cross-check:
     needs: node-24-build
     if: *validate
-    runs-on: ubuntu-24.04
+    runs-on: >-
+      ${{ vars.DSH_CI_HOSTED_LINUX || vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-8vcpu-ubuntu-2404'
+          || vars.DSH_CI_FAILOVER_LINUX == 'selfhosted'
+          && github.event.pull_request.user.login != 'dependabot[bot]'
+          && fromJSON('["self-hosted", "linux", "x64", "vm-backup"]')
+          || 'dsh-ubuntu-24-04-16core' }}
     name: node 24 / typecheck (other TypeScript major)
     env:
       # Serial steps keep the two faces' compilations apart, so a compiler never
@@ -786,7 +826,12 @@ jobs:
   node-24-consumers:
     needs: node-24-build
     if: *validate
-    runs-on: ubuntu-24.04
+    runs-on: >-
+      ${{ vars.DSH_CI_HOSTED_LINUX || vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-16vcpu-ubuntu-2404'
+          || vars.DSH_CI_FAILOVER_LINUX == 'selfhosted'
+          && github.event.pull_request.user.login != 'dependabot[bot]'
+          && fromJSON('["self-hosted", "linux", "x64", "vm-backup"]')
+          || 'dsh-ubuntu-24-04-16core' }}
     name: node 24 / snapshots and artifacts
     env:
       # Shared hosts expose host CPUs, not an isolated allocation.
@@ -920,7 +965,12 @@ jobs:
   node-24-web-snapshot:
     needs: node-24-build
     if: *full
-    runs-on: ubuntu-24.04
+    runs-on: >-
+      ${{ vars.DSH_CI_HOSTED_LINUX || vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-16vcpu-ubuntu-2404'
+          || vars.DSH_CI_FAILOVER_LINUX == 'selfhosted'
+          && github.event.pull_request.user.login != 'dependabot[bot]'
+          && fromJSON('["self-hosted", "linux", "x64", "vm-backup"]')
+          || 'dsh-ubuntu-24-04-16core' }}
     strategy:
       fail-fast: false
       matrix:
@@ -1104,7 +1154,16 @@ jobs:
     # smokes; all-checks-passed still requires both jobs.
     if: *validate
     # The persistent pool accepts the master push or a trusted PR head.
-    runs-on: ubuntu-24.04
+    runs-on: >-
+      ${{ vars.DSH_CI_HOSTED_LINUX || vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-4vcpu-ubuntu-2404'
+          || vars.DSH_CI_FAILOVER_LINUX == 'selfhosted'
+          && ((github.event_name == 'push' && github.ref == 'refs/heads/master')
+              || (github.event_name == 'pull_request'
+                  && github.event.pull_request.head.repo.full_name == github.repository
+                  && github.event.pull_request.head.repo.fork == false
+                  && github.event.pull_request.user.login != 'dependabot[bot]'))
+          && fromJSON('["self-hosted", "linux", "x64", "vm-backup"]')
+          || matrix.runner }}
     name: ${{ matrix.name }}
     env:
       DSH_GATE_CONCURRENCY: ${{ matrix.gate_concurrency }}
@@ -1221,11 +1280,16 @@ jobs:
     # the worker jobs it aggregates, so a standard-hosted outage cannot strand
     # the branch-protection verdict either. It retargets with the Linux switch
     # (DSH_CI_FAILOVER_LINUX), not the Windows one, because it aggregates the
-    # required Linux workers and runs on the ubuntu-24.04 pool. Under the
+    # required Linux workers and runs on the vm-backup pool. Under the
     # 'blacksmith' value the verdict shares Blacksmith's pool with its workers
     # through the same selector, so a Blacksmith outage strands both together —
     # the accepted consequence of the explicit opt-in switch.
-    runs-on: ubuntu-24.04
+    runs-on: >-
+      ${{ vars.DSH_CI_HOSTED_LINUX || vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-4vcpu-ubuntu-2404'
+          || vars.DSH_CI_FAILOVER_LINUX == 'selfhosted'
+          && github.event.pull_request.user.login != 'dependabot[bot]'
+          && fromJSON('["self-hosted", "linux", "x64", "vm-backup"]')
+          || 'ubuntu-latest' }}
     needs: [publisher-isolated, node-24, node-24-coverage, node-24-coverage-report, node-24-lint, node-24-bench, node-24-build, node-24-typecheck-cross-check, node-24-consumers, node-24-web-snapshot, node-compat]
     if: ${{ !cancelled() && (github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/master')) }}
     steps:

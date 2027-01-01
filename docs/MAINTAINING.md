@@ -49,6 +49,13 @@ release exists, the hourly run verifies both release assets are present and
 published; a missing, draft, or incomplete release re-dispatches only the
 affected build.
 
+The remaining workflows keep the upstream runner selectors but check the
+`DSH_CI_HOSTED_LINUX` and `DSH_CI_HOSTED_WINDOWS` repository variables first.
+Set them to the hosted labels (`ubuntu-24.04` and `windows-2025`) so jobs that
+would otherwise need upstream self-hosted or Blacksmith pools run on GitHub
+hosting. The advisory internal canary stays enabled but is paused with
+`DSH_CI_INTERNAL_CANARY=off`.
+
 The workflow also writes `.github/keepalive` about once a month. That commit
 keeps GitHub from disabling scheduled workflows after 60 days without
 repository activity.

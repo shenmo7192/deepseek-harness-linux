@@ -57,7 +57,7 @@ it.each([false, true])('smokes the local Linux payload after packaging with dir=
   const { run, stages } = supervisor()
   const invocation = parseDesktopPackageInvocation(directory ? ['--dir', '--unsigned'] : ['--unsigned'], 'linux', 'x64')
   await packageTarget(invocation, {}, run)
-  expect(stages[0]).toBe('run build --profile local')
+  expect(stages[0]).toBe('run build:official')
   expect(stages.slice(-5)).toEqual([
     'run prepare:runtime', 'run prepare:packages', 'run prepare:dsh',
     `exec electron-builder --config electron-builder.config.mjs --linux --x64 --publish never${directory ? ' --dir' : ''}`,

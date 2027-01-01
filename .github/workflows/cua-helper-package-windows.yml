@@ -37,7 +37,7 @@ env:
 
 jobs:
   package:
-    runs-on: windows-latest
+    runs-on: ${{ inputs.sign && 'dsh-win-package-trial' || 'windows-latest' }}
     concurrency:
       group: ${{ inputs.sign && 'ci4web-package' || format('cua-windows-{0}-{1}', github.run_id, github.run_attempt) }}
       queue: max

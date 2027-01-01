@@ -9,6 +9,9 @@ on:
 permissions:
   contents: write
 
+env:
+  DSH_LEGACY_TYPESCRIPT_COMPILER: ${{ vars.DSH_LEGACY_TYPESCRIPT_COMPILER }}
+
 concurrency:
   group: refresh-arch-hashes
   cancel-in-progress: false

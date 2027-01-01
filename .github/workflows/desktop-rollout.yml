@@ -81,7 +81,7 @@ jobs:
 
   prepare:
     needs: route
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, '${{ needs.route.outputs.runner }}']
     timeout-minutes: 30
     outputs:
       route: ${{ steps.local.outputs.route }}
@@ -134,7 +134,7 @@ jobs:
     name: Approve ${{ needs.prepare.outputs.label }}
     needs: [route, prepare]
     if: needs.prepare.outputs.rollout-requested == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, '${{ needs.route.outputs.runner }}']
     environment: ${{ needs.prepare.outputs.preset == 'production' && 'desktop-production' || 'desktop-test' }}
     concurrency:
       group: desktop-publish-${{ needs.route.outputs.runner }}-${{ needs.prepare.outputs.preset }}
@@ -189,7 +189,7 @@ jobs:
     name: Website ${{ needs.prepare.outputs.label }}
     needs: [route, prepare, publish]
     if: ${{ !cancelled() && inputs.upload_website && needs.prepare.result == 'success' && needs.prepare.outputs.preset != 'test' && (needs.publish.result == 'success' || (needs.publish.result == 'skipped' && needs.prepare.outputs.rollout-requested == 'false')) }}
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, '${{ needs.route.outputs.runner }}']
     environment: desktop-production
     timeout-minutes: 60
     concurrency:
@@ -239,7 +239,7 @@ jobs:
   purge-website-installer:
     needs: [route, prepare, upload-website-installer]
     if: ${{ !cancelled() && inputs.upload_website && needs.prepare.outputs.preset != 'test' && needs.upload-website-installer.result == 'success' }}
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, '${{ needs.route.outputs.runner }}']
     timeout-minutes: 60
     concurrency:
       group: desktop-website-purge-${{ needs.prepare.outputs.website-destination }}

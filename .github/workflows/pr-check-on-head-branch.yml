@@ -49,7 +49,7 @@ jobs:
     name: Pre-Merge Check
     needs: master
     if: ${{ vars.MERGE_POLICY_PRE_MERGE != '' && vars.MERGE_POLICY_PRE_MERGE != 'off' && needs.master.result == 'success' }}
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.DSH_CI_HOSTED_LINUX || 'blacksmith-4vcpu-ubuntu-2404' }}
     timeout-minutes: 60
     # This job installs and compiles the pull request: it reads contents only and receives no secret.
     permissions:

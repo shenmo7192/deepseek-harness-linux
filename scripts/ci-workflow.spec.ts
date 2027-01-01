@@ -939,7 +939,10 @@ describe('CI workflow', () => {
     expect(report?.run).toContain('Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Encoding utf8 -Append')
 
     expect(serialWindows.if).toBe("github.ref == 'refs/heads/master'")
-    expect(serialWindows['runs-on']).toEqual(['self-hosted', 'dsh-win-ci', 'windows'])
+    expect(evaluateRunsOn(serialWindows['runs-on'], { vars: {}, fromJSON: JSON.parse }))
+      .toEqual(['self-hosted', 'dsh-win-ci', 'windows'])
+    expect(evaluateRunsOn(serialWindows['runs-on'], { vars: { DSH_CI_HOSTED_WINDOWS: 'windows-2025' }, fromJSON: JSON.parse }))
+      .toBe('windows-2025')
     expect(serialWindows.name).toBe('serial / windows (self-hosted standby)')
     // Its store must share the ReFS workspace volume for clone; the install
     // must carry the same filesystem branch as the PR jobs.
@@ -1402,13 +1405,16 @@ describe('CI workflow', () => {
     expect(standby.env).toEqual(loadWorkflow('.github/workflows/ci.yml').env)
     if (!isRecord(standby.jobs)) throw new TypeError('Standby must define jobs')
     expect(Object.keys(standby.jobs).sort()).toEqual(['serial-linux-selfhosted', 'serial-windows'])
-    for (const [name, pool, command] of [
-      ['serial-linux-selfhosted', ['self-hosted', 'linux', 'x64', 'vm-backup'], 'check:ci:linux-primary'],
-      ['serial-windows', ['self-hosted', 'dsh-win-ci', 'windows'], 'check:ci:windows-complete'],
+    for (const [name, pool, hostedRunner, command] of [
+      ['serial-linux-selfhosted', ['self-hosted', 'linux', 'x64', 'vm-backup'], 'ubuntu-24.04', 'check:ci:linux-primary'],
+      ['serial-windows', ['self-hosted', 'dsh-win-ci', 'windows'], 'windows-2025', 'check:ci:windows-complete'],
     ] as const) {
       const job = workflowJob(standby, name)
       expect(job.if).toBe("github.ref == 'refs/heads/master'")
-      expect(job['runs-on']).toEqual(pool)
+      const hostedVariable = name === 'serial-linux-selfhosted' ? 'DSH_CI_HOSTED_LINUX' : 'DSH_CI_HOSTED_WINDOWS'
+      expect(evaluateRunsOn(job['runs-on'], { vars: {}, fromJSON: JSON.parse })).toEqual(pool)
+      expect(evaluateRunsOn(job['runs-on'], { vars: { [hostedVariable]: hostedRunner }, fromJSON: JSON.parse }))
+        .toBe(hostedRunner)
       expect(job.concurrency).toBeUndefined()
       expect(JSON.stringify(job)).not.toContain('github.event.before')
       if (!Array.isArray(job.steps)) throw new TypeError(`${name} must define steps`)

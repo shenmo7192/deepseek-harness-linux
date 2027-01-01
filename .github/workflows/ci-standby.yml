@@ -27,7 +27,7 @@ jobs:
   serial-linux-selfhosted:
     if: github.ref == 'refs/heads/master'
     name: serial / linux (self-hosted standby)
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.DSH_CI_HOSTED_LINUX || fromJSON('["self-hosted", "linux", "x64", "vm-backup"]') }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -83,7 +83,7 @@ jobs:
   serial-windows:
     if: github.ref == 'refs/heads/master'
     name: serial / windows (self-hosted standby)
-    runs-on: windows-2025
+    runs-on: ${{ vars.DSH_CI_HOSTED_WINDOWS || fromJSON('["self-hosted", "dsh-win-ci", "windows"]') }}
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7.0.1

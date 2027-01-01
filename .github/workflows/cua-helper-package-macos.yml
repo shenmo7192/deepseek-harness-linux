@@ -47,7 +47,7 @@ env:
 
 jobs:
   package:
-    runs-on: macos-latest
+    runs-on: [self-hosted, macOS, ARM64, dsh-mac-package-trial]
     timeout-minutes: 60
     outputs:
       artifact-id: ${{ steps.retained.outputs.artifact-id || steps.upload.outputs.artifact-id }}

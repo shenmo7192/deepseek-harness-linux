@@ -32,7 +32,12 @@ concurrency:
 jobs:
   windows-publisher:
     if: &validate github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/master')
-    runs-on: windows-2025
+    runs-on: >-
+      ${{ vars.DSH_CI_HOSTED_WINDOWS || vars.DSH_CI_FAILOVER_WINDOWS == 'blacksmith' && 'blacksmith-2vcpu-windows-2025'
+          || vars.DSH_CI_FAILOVER_WINDOWS == 'selfhosted'
+          && github.event.pull_request.user.login != 'dependabot[bot]'
+          && fromJSON('["self-hosted", "dsh-win-ci", "windows"]')
+          || 'dsh-windows-2025-16core' }}
     defaults:
       run:
         shell: pwsh
@@ -68,7 +73,12 @@ jobs:
   windows-build:
     # Runs beside the publisher smoke; windows checks passed requires both.
     if: *validate
-    runs-on: windows-2025
+    runs-on: >-
+      ${{ vars.DSH_CI_HOSTED_WINDOWS || vars.DSH_CI_FAILOVER_WINDOWS == 'blacksmith' && 'blacksmith-16vcpu-windows-2025'
+          || vars.DSH_CI_FAILOVER_WINDOWS == 'selfhosted'
+          && github.event.pull_request.user.login != 'dependabot[bot]'
+          && fromJSON('["self-hosted", "dsh-win-ci", "windows"]')
+          || 'dsh-windows-2025-16core' }}
     name: >-
       ${{ (github.event_name != 'pull_request' || !github.event.pull_request.draft || github.run_attempt > 1)
           && 'windows node 24 / build & observational' || 'windows node 24 / build' }}
@@ -210,7 +220,12 @@ jobs:
 
   windows-coverage:
     if: *full
-    runs-on: windows-2025
+    runs-on: >-
+      ${{ vars.DSH_CI_HOSTED_WINDOWS || vars.DSH_CI_FAILOVER_WINDOWS == 'blacksmith' && 'blacksmith-8vcpu-windows-2025'
+          || vars.DSH_CI_FAILOVER_WINDOWS == 'selfhosted'
+          && github.event.pull_request.user.login != 'dependabot[bot]'
+          && fromJSON('["self-hosted", "dsh-win-ci", "windows"]')
+          || 'dsh-windows-2025-16core' }}
     # Two instrumented file shards run on separate runners; the first also
     # runs the uninstrumented heavy suites. windows-coverage-report merges the
     # shard blobs and owns the thresholds and the duration history.
@@ -323,7 +338,12 @@ jobs:
   windows-coverage-report:
     needs: windows-coverage
     if: *full
-    runs-on: windows-2025
+    runs-on: >-
+      ${{ vars.DSH_CI_HOSTED_WINDOWS || vars.DSH_CI_FAILOVER_WINDOWS == 'blacksmith' && 'blacksmith-8vcpu-windows-2025'
+          || vars.DSH_CI_FAILOVER_WINDOWS == 'selfhosted'
+          && github.event.pull_request.user.login != 'dependabot[bot]'
+          && fromJSON('["self-hosted", "dsh-win-ci", "windows"]')
+          || 'dsh-windows-2025-8core' }}
     name: windows node 24 / coverage report
     timeout-minutes: 30
     steps:
@@ -399,7 +419,12 @@ jobs:
 
   windows-native-tests:
     if: *validate
-    runs-on: windows-2025
+    runs-on: >-
+      ${{ vars.DSH_CI_HOSTED_WINDOWS || vars.DSH_CI_FAILOVER_WINDOWS == 'blacksmith' && 'blacksmith-2vcpu-windows-2025'
+          || vars.DSH_CI_FAILOVER_WINDOWS == 'selfhosted'
+          && github.event.pull_request.user.login != 'dependabot[bot]'
+          && fromJSON('["self-hosted", "dsh-win-ci", "windows"]')
+          || 'dsh-windows-2025-16core' }}
     name: windows node 24 / native tests
     timeout-minutes: 60
     steps:
@@ -492,7 +517,12 @@ jobs:
   windows-checks-passed:
     # Draft runs can omit checks and must never supply the protected name.
     name: ${{ github.event_name == 'pull_request' && github.event.pull_request.draft && 'draft Windows checks' || 'windows checks passed' }}
-    runs-on: ubuntu-24.04
+    runs-on: >-
+      ${{ vars.DSH_CI_HOSTED_LINUX || vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-4vcpu-ubuntu-2404'
+          || vars.DSH_CI_FAILOVER_LINUX == 'selfhosted'
+          && github.event.pull_request.user.login != 'dependabot[bot]'
+          && fromJSON('["self-hosted", "linux", "x64", "vm-backup"]')
+          || 'ubuntu-latest' }}
     needs: [windows-publisher, windows-build, windows-coverage, windows-coverage-report, windows-native-tests]
     if: ${{ !cancelled() && (github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/master')) }}
     steps:

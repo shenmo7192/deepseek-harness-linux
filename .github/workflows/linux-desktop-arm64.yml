@@ -6,6 +6,9 @@ on:
 permissions:
   contents: write
 
+env:
+  DSH_LEGACY_TYPESCRIPT_COMPILER: ${{ vars.DSH_LEGACY_TYPESCRIPT_COMPILER }}
+
 concurrency:
   group: linux-desktop-arm64
   cancel-in-progress: false
