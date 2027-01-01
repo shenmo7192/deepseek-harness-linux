@@ -292,6 +292,12 @@ function platformLoginUrl(authorizeUrl: string): string {
   return url.href
 }
 
+/** Packaged Linux resources carry the application icon; development reads the source tree. */
+function linuxWindowIconPath(): string {
+  if (!app.isPackaged) return join(app.getAppPath(), 'resources', 'icon.png')
+  return join(process.resourcesPath, 'icon.png')
+}
+
 function createWindow(preload: string, show = false, primary = false): BrowserWindow {
   const window = new BrowserWindow({
     width: 1280,
@@ -320,9 +326,7 @@ function createWindow(preload: string, show = false, primary = false): BrowserWi
       // both activates the window and performs the clicked action.
       acceptFirstMouse: true,
     } : {}),
-    ...(process.platform === 'linux' ? {
-      icon: app.isPackaged ? join(process.resourcesPath, 'icon.png') : join(app.getAppPath(), 'resources', 'icon.png'),
-    } : {}),
+    ...(process.platform === 'linux' ? { icon: linuxWindowIconPath() } : {}),
     webPreferences: {
       preload,
       nodeIntegration: false,
