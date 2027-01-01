@@ -2,9 +2,9 @@
 # Build with: makepkg -si
 # Update: bump pkgver/_version, run `updpkgsums`, then `makepkg -si`.
 pkgname=deepseek-harness-bin
-pkgver=0.3.0rc4
+pkgver=0.4.1alpha2
 pkgrel=1
-_version=0.3.0-rc.4
+_version=0.4.1-alpha.2
 _tag=v${_version}
 pkgdesc="DeepSeek Harness desktop app packaged as an AppImage"
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ source=("deepseek-harness.png::https://raw.githubusercontent.com/shenmo7192/deep
 source_x86_64=("deepseek-harness-${_version}-linux-x86_64-unsigned.AppImage::https://github.com/shenmo7192/deepseek-harness-linux/releases/download/${_tag}/deepseek-harness-${_version}-linux-x86_64-unsigned.AppImage")
 source_aarch64=("deepseek-harness-${_version}-linux-arm64-unsigned.AppImage::https://github.com/shenmo7192/deepseek-harness-linux/releases/download/${_tag}/deepseek-harness-${_version}-linux-arm64-unsigned.AppImage")
 sha256sums=('249e9ab25a248b7587775e8ae8208ad403ec4bc097b7d8575322b28b56a23775')
-sha256sums_x86_64=('f590a0fb020c30338c7e66e615a4d70fba9ac9c765bc6d6cd8141edc223962d0')
-sha256sums_aarch64=('e109f6b2d6f9ce62f0b338e6a825967cfaed1aa105bd767ffcdff098e422320b')
+sha256sums_x86_64=('8eeedf01ac78b11de1c54cc57e0a137541ef4ea313befc5f49c3033ef4c14923')
+sha256sums_aarch64=('e313b5db672b5b4d461fa3e61bb3936c4b26eef983e8011dc52131c1ace66572')
 
 package() {
   local appimage
