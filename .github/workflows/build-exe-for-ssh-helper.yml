@@ -11,13 +11,6 @@ on:
         description: Retain a complete release build when another run starts.
         type: boolean
         default: false
-  workflow_dispatch:
-    inputs:
-      targets:
-        description: Linux/macOS x64/arm64 pkg targets; empty builds all four.
-        type: string
-        default: ''
-
 permissions:
   contents: read
 

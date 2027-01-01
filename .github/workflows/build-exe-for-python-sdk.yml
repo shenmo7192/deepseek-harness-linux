@@ -30,17 +30,6 @@ on:
       DEEPSEEK_API_KEY_EXTERNAL:
         description: Real DeepSeek API key for trusted installed-wheel pull-request tests.
         required: false
-  workflow_dispatch:
-    inputs:
-      targets:
-        description: >-
-          Comma-separated pkg targets to build. Any subset of:
-          node24-linux-x64, node24-linux-arm64, node24-macos-arm64,
-          node24-macos-x64, node24-win-x64. Empty builds all five.
-        type: string
-        required: false
-        default: ''
-
 concurrency:
   # Reusable builds share their caller's run ID, not its concurrency group.
   group: build-single-exe-${{ github.workflow }}-${{ github.event_name == 'push' && github.run_id || github.ref }}
