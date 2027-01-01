@@ -39,10 +39,15 @@ failure on a normal branch, merge it into `master` through the repository's
 normal branch process, and re-run the sync. The project has no active
 maintainer, so a blocked sync needs a community contributor.
 
-All upstream CI workflows remain enabled on this fork; the sync workflow no
-longer disables upstream-only workflows. When no newer upstream release exists,
-the hourly run verifies both release assets are present and published; a
-missing, draft, or incomplete release re-dispatches only the affected build.
+The full upstream CI suite remains enabled on this fork. A small set of
+upstream-only workflows is disabled because they need upstream secrets,
+self-hosted runners, or external reusable workflows: internal releases, package
+publishing outside Linux, signing, and API-map publishing. The sync workflow
+disables those workflows again after every upstream merge, while keeping the
+main CI suite and the Linux release pipeline active. When no newer upstream
+release exists, the hourly run verifies both release assets are present and
+published; a missing, draft, or incomplete release re-dispatches only the
+affected build.
 
 The workflow also writes `.github/keepalive` about once a month. That commit
 keeps GitHub from disabling scheduled workflows after 60 days without
