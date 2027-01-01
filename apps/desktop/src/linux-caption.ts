@@ -25,9 +25,17 @@ export function installLinuxCaption(welcomeLocale?: string): void {
         box-shadow: inset 0 0 0 1px rgb(255 255 255 / 7%);
       }
       :host([data-maximized])::after { display: none; }
+      /* The caption strip is transparent so skins and background media show through;
+         only the controls paint, with a translucent hover that reads on any wallpaper. */
+      :host::before {
+        content: ''; position: fixed; top: 0; left: 0; right: 0;
+        height: var(--dsh-windows-titlebar-height, 40px); pointer-events: none;
+        background: transparent; -webkit-app-region: drag;
+      }
+      :host-context(html[data-fullscreen])::before { display: none; }
       button { -webkit-app-region: no-drag; border: 0; background: transparent; color: var(--dsw-alias-label-primary);
         font: 16px system-ui; width: 44px; padding: 0; }
-      button:hover { background: var(--dsw-alias-interactive-bg-hover, var(--dsw-alias-border-l2)); }
+      button:hover { background: color-mix(in srgb, var(--dsw-alias-label-primary) 12%, transparent); }
       button:last-child:hover { color: white; background: #c42b1c; }
     `)
     shadow.adoptedStyleSheets = [sheet]

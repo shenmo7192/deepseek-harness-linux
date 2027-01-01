@@ -76,6 +76,7 @@ body {
 .titlebar {
   flex: 0 0 36px;
   app-region: drag;
+  background: transparent;
 }
 
 .welcome {
