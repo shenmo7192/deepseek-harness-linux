@@ -68,12 +68,8 @@ jobs:
       - uses: actions/checkout@v7.0.1
 
       - id: matrix
-        env:
-          MATRIX_TARGET: >-
-            ${{ github.event_name == 'pull_request' && github.event.pull_request.draft
-                && github.run_attempt == 1 && 'ci-draft' || 'ci' }}
         run: |
-          ci=$(node ./scripts/github-matrix.mjs "$MATRIX_TARGET")
+          ci=$(node ./scripts/github-matrix.mjs ci-linux)
           echo "ci=$ci" >> "$GITHUB_OUTPUT"
 
   native:

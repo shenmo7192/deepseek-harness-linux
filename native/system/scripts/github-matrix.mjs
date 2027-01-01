@@ -6,6 +6,7 @@
  *
  *   node scripts/github-matrix.mjs ci                → one leg per distinct platform
  *   node scripts/github-matrix.mjs ci-draft          → CI without macOS
+ *   node scripts/github-matrix.mjs ci-linux          → Linux CI legs only
  *   node scripts/github-matrix.mjs release-prebuild  → one leg per platform package
  */
 
@@ -59,6 +60,7 @@ const target = process.argv[2];
 const matrices = {
   ci: ciMatrix,
   'ci-draft': () => ({ include: ciMatrix().include.filter(({ platform }) => !platform.startsWith('darwin-')) }),
+  'ci-linux': () => ({ include: ciMatrix().include.filter(({ platform }) => platform.startsWith('linux-')) }),
   'release-prebuild': releasePrebuildMatrix,
   compatibility: () => ciMatrix().include.flatMap((row) => [20, 22, 24, 26].map((node) => ({ ...row, node }))),
 };
