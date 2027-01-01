@@ -4,10 +4,10 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-  <a href="https://github.com/butterpurse-dot/deepseek-harness-linux/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/butterpurse-dot/deepseek-harness-linux?include_prereleases&label=release"></a>
-  <a href="https://github.com/butterpurse-dot/deepseek-harness-linux/actions/workflows/sync-upstream.yml"><img alt="Upstream sync" src="https://github.com/butterpurse-dot/deepseek-harness-linux/actions/workflows/sync-upstream.yml/badge.svg"></a>
+  <a href="https://github.com/shenmo7192/deepseek-harness-linux/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/shenmo7192/deepseek-harness-linux?include_prereleases&label=release"></a>
+  <a href="https://github.com/shenmo7192/deepseek-harness-linux/actions/workflows/sync-upstream.yml"><img alt="Upstream sync" src="https://github.com/shenmo7192/deepseek-harness-linux/actions/workflows/sync-upstream.yml/badge.svg"></a>
   <a href="#平台支持"><img alt="Platform: Linux x64 + arm64" src="https://img.shields.io/badge/platform-linux%20x64%20%2B%20arm64-lightgrey.svg"></a>
-  <a href="https://butterpurse-dot.github.io/deepseek-harness-linux/"><img alt="Website" src="https://img.shields.io/badge/website-live-1b6fd6.svg"></a>
+  <a href="https://shenmo7192.github.io/deepseek-harness-linux/"><img alt="Website" src="https://img.shields.io/badge/website-live-1b6fd6.svg"></a>
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 
 [English](README.md) | 中文
 
-> **本仓库是正式仓库：** [butterpurse-dot/deepseek-harness-linux](https://github.com/butterpurse-dot/deepseek-harness-linux)。其他同名仓库或 fork 均为独立项目；只有本仓库发布的 release 由本项目测试和支持。
+> **本仓库是正式仓库：** [shenmo7192/deepseek-harness-linux](https://github.com/shenmo7192/deepseek-harness-linux)。其他同名仓库或 fork 均为独立项目；只有本仓库发布的 release 由本项目测试和支持。
 
 为官方 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 桌面端提供社区 Linux 打包。这是一个下游构建，不是 DeepSeek 官方项目。
 
@@ -37,12 +37,12 @@
 一条命令（安装到 `~/.local`）：
 
 ```sh
-curl -fsSL https://github.com/butterpurse-dot/deepseek-harness-linux/releases/latest/download/install-linux.sh | bash
+curl -fsSL https://github.com/shenmo7192/deepseek-harness-linux/releases/latest/download/install-linux.sh | bash
 ```
 
 然后运行 `deepseek-harness`，或从应用菜单打开 **DeepSeek Harness**。
 
-也可以从 [Releases](https://github.com/butterpurse-dot/deepseek-harness-linux/releases) 手动安装：
+也可以从 [Releases](https://github.com/shenmo7192/deepseek-harness-linux/releases) 手动安装：
 
 | 格式 | 安装 |
 |---|---|
@@ -102,7 +102,7 @@ arm64 版本单独发布为 `v<version>-arm64`，并使用复制到 x64 release 
 要求：Linux x64、Node 24.9+、pnpm 11、git。
 
 ```sh
-git clone https://github.com/butterpurse-dot/deepseek-harness-linux
+git clone https://github.com/shenmo7192/deepseek-harness-linux
 cd deepseek-harness-linux
 corepack enable
 corepack prepare pnpm@11.28.5 --activate

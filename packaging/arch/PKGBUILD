@@ -1,4 +1,4 @@
-# Maintainer: Infinite Foundation <butterpurse@gmail.com>
+# Maintainer: shenmo <jifengshenmo@outlook.com>
 # Build with: makepkg -si
 # Update: bump pkgver/_version, run `updpkgsums`, then `makepkg -si`.
 pkgname=deepseek-harness-bin
@@ -8,17 +8,17 @@ _version=0.3.0-rc.4
 _tag=v${_version}
 pkgdesc="DeepSeek Harness desktop app packaged as an AppImage"
 arch=('x86_64' 'aarch64')
-url="https://github.com/butterpurse-dot/deepseek-harness-linux"
+url="https://github.com/shenmo7192/deepseek-harness-linux"
 license=('MIT')
 depends=('fuse2' 'alsa-lib' 'gtk3' 'libnotify' 'nss' 'libxss' 'libxtst' 'xdg-utils' 'at-spi2-core' 'util-linux' 'libsecret' 'mesa' 'libappindicator')
 provides=('deepseek-harness')
 conflicts=('deepseek-harness')
 options=(!strip)
 
-source=("deepseek-harness.png::https://raw.githubusercontent.com/butterpurse-dot/deepseek-harness-linux/master/apps/desktop/resources/icon.png")
-source_x86_64=("deepseek-harness-${_version}-linux-x86_64-unsigned.AppImage::https://github.com/butterpurse-dot/deepseek-harness-linux/releases/download/${_tag}/deepseek-harness-${_version}-linux-x86_64-unsigned.AppImage")
-source_aarch64=("deepseek-harness-${_version}-linux-arm64-unsigned.AppImage::https://github.com/butterpurse-dot/deepseek-harness-linux/releases/download/${_tag}/deepseek-harness-${_version}-linux-arm64-unsigned.AppImage")
-sha256sums=('982c2859568d83d2576110a527c545f04641f4008bdb2cfeb6758f333c0fb07a')
+source=("deepseek-harness.png::https://raw.githubusercontent.com/shenmo7192/deepseek-harness-linux/master/apps/desktop/resources/linux-icons/512x512.png")
+source_x86_64=("deepseek-harness-${_version}-linux-x86_64-unsigned.AppImage::https://github.com/shenmo7192/deepseek-harness-linux/releases/download/${_tag}/deepseek-harness-${_version}-linux-x86_64-unsigned.AppImage")
+source_aarch64=("deepseek-harness-${_version}-linux-arm64-unsigned.AppImage::https://github.com/shenmo7192/deepseek-harness-linux/releases/download/${_tag}/deepseek-harness-${_version}-linux-arm64-unsigned.AppImage")
+sha256sums=('249e9ab25a248b7587775e8ae8208ad403ec4bc097b7d8575322b28b56a23775')
 sha256sums_x86_64=('f590a0fb020c30338c7e66e615a4d70fba9ac9c765bc6d6cd8141edc223962d0')
 sha256sums_aarch64=('e109f6b2d6f9ce62f0b338e6a825967cfaed1aa105bd767ffcdff098e422320b')
 
@@ -47,7 +47,7 @@ Icon=deepseek-harness
 Terminal=false
 Categories=Development;
 StartupNotify=true
-StartupWMClass=dsh-desktop
+StartupWMClass=deepseek-harness
 MimeType=x-scheme-handler/dsh;
 EOF
   chmod 644 "$pkgdir/usr/share/applications/deepseek-harness.desktop"

@@ -33,7 +33,7 @@
 ## 修改打包
 
 ```sh
-git clone https://github.com/butterpurse-dot/deepseek-harness-linux
+git clone https://github.com/shenmo7192/deepseek-harness-linux
 cd deepseek-harness-linux
 corepack enable
 corepack prepare pnpm@11.28.5 --activate

@@ -4,10 +4,10 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-  <a href="https://github.com/butterpurse-dot/deepseek-harness-linux/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/butterpurse-dot/deepseek-harness-linux?include_prereleases&label=release"></a>
-  <a href="https://github.com/butterpurse-dot/deepseek-harness-linux/actions/workflows/sync-upstream.yml"><img alt="Upstream sync" src="https://github.com/butterpurse-dot/deepseek-harness-linux/actions/workflows/sync-upstream.yml/badge.svg"></a>
+  <a href="https://github.com/shenmo7192/deepseek-harness-linux/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/shenmo7192/deepseek-harness-linux?include_prereleases&label=release"></a>
+  <a href="https://github.com/shenmo7192/deepseek-harness-linux/actions/workflows/sync-upstream.yml"><img alt="Upstream sync" src="https://github.com/shenmo7192/deepseek-harness-linux/actions/workflows/sync-upstream.yml/badge.svg"></a>
   <a href="#platform-support"><img alt="Platform: Linux x64 + arm64" src="https://img.shields.io/badge/platform-linux%20x64%20%2B%20arm64-lightgrey.svg"></a>
-  <a href="https://butterpurse-dot.github.io/deepseek-harness-linux/"><img alt="Website" src="https://img.shields.io/badge/website-live-1b6fd6.svg"></a>
+  <a href="https://shenmo7192.github.io/deepseek-harness-linux/"><img alt="Website" src="https://img.shields.io/badge/website-live-1b6fd6.svg"></a>
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 
 English | [中文](README.zh.md)
 
-> **Canonical repository:** [butterpurse-dot/deepseek-harness-linux](https://github.com/butterpurse-dot/deepseek-harness-linux). Other repositories and forks with the same name are independent; only releases published here are tested and supported by this project.
+> **Canonical repository:** [shenmo7192/deepseek-harness-linux](https://github.com/shenmo7192/deepseek-harness-linux). Other repositories and forks with the same name are independent; only releases published here are tested and supported by this project.
 
 Community Linux packaging for the official [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) desktop app. This is a downstream fork, not an official DeepSeek project.
 
@@ -37,12 +37,12 @@ The upstream desktop app is packaged for macOS and Windows only. This fork adds 
 One command (installs to `~/.local`):
 
 ```sh
-curl -fsSL https://github.com/butterpurse-dot/deepseek-harness-linux/releases/latest/download/install-linux.sh | bash
+curl -fsSL https://github.com/shenmo7192/deepseek-harness-linux/releases/latest/download/install-linux.sh | bash
 ```
 
 Then run `deepseek-harness` or open **DeepSeek Harness** from your application menu.
 
-Manual options, from [Releases](https://github.com/butterpurse-dot/deepseek-harness-linux/releases):
+Manual options, from [Releases](https://github.com/shenmo7192/deepseek-harness-linux/releases):
 
 | Format | Install |
 |---|---|
@@ -102,7 +102,7 @@ arm64 builds are published as a separate `v<version>-arm64` release and use the 
 Requirements: Linux x64, Node 24.9+, pnpm 11, git.
 
 ```sh
-git clone https://github.com/butterpurse-dot/deepseek-harness-linux
+git clone https://github.com/shenmo7192/deepseek-harness-linux
 cd deepseek-harness-linux
 corepack enable
 corepack prepare pnpm@11.28.5 --activate

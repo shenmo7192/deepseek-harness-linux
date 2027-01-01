@@ -209,23 +209,6 @@ jobs:
             gh issue close "$existing" --repo "$GH_REPO" --comment "Upstream sync to ${{ steps.upstream.outputs.tag }} succeeded: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           fi
 
-      - name: Enforce the fork workflow allowlist
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh api --paginate "repos/$GH_REPO/actions/workflows?per_page=100" --jq '.workflows[] | [.id, .path, .state] | @tsv' |
-          while IFS=$'\t' read -r id path state; do
-            [ "$state" = "active" ] || continue
-            case "$path" in
-              .github/workflows/linux-desktop.yml|.github/workflows/linux-desktop-arm64.yml|.github/workflows/refresh-arch-hashes.yml|.github/workflows/sync-upstream.yml|dynamic/*) ;;
-              *)
-                gh api -X PUT "repos/$GH_REPO/actions/workflows/$id/disable" >/dev/null
-                echo "disabled upstream workflow $path"
-                ;;
-            esac
-          done
-
       - name: Keep scheduled workflows enabled
         if: steps.compare.outputs.needed != 'true'
         run: |

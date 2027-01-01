@@ -73,3 +73,14 @@ jobs:
             gh release upload "v$version" "$stable_arm64_feed" --repo "$GITHUB_REPOSITORY" --clobber \
               || echo "::warning::could not add stable-linux-arm64.yml to v$version (immutable release?); arm64 in-app updates skip this version"
           fi
+
+          # Keep both architecture debs in the latest x64 release so single-release
+          # downloaders (for example the Spark Store GitHub builder) can fetch every arch.
+          arm64_deb_dir="$(mktemp -d)"
+          gh release download "v$version-arm64" --repo "$GITHUB_REPOSITORY" \
+            --pattern '*-linux-arm64-unsigned.deb' --dir "$arm64_deb_dir" --clobber 2>/dev/null || true
+          arm64_deb="$(find "$arm64_deb_dir" -maxdepth 1 -name '*-linux-arm64-unsigned.deb' | head -1)"
+          if [ -n "$arm64_deb" ] && gh release view "v$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "v$version" "$arm64_deb" --repo "$GITHUB_REPOSITORY" --clobber \
+              || echo "::warning::could not add arm64 deb to v$version"
+          fi

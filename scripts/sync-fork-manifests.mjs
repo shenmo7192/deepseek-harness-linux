@@ -36,11 +36,11 @@ rootManifest.scripts = {
 writeManifest('package.json', rootManifest)
 
 const desktopManifest = readUpstreamManifest('apps/desktop/package.json')
-desktopManifest.desktopName = 'dsh-desktop.desktop'
-desktopManifest.homepage = 'https://github.com/butterpurse-dot/deepseek-harness-linux'
+desktopManifest.homepage = 'https://github.com/shenmo7192/deepseek-harness-linux'
 desktopManifest.scripts = {
   ...desktopManifest.scripts,
   'package:linux:arm64': 'tsx scripts/package-target.ts linux-arm64',
+  'render:linux-icons': 'tsx scripts/render-linux-icons.ts',
 }
 writeManifest('apps/desktop/package.json', desktopManifest)
 

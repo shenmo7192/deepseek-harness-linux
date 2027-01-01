@@ -1,3 +1,6 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import {
   desktopElectronBuilderArguments,
@@ -64,5 +67,18 @@ describe('Linux desktop packaging', () => {
   it('seals the stable update channel a Linux package launches with', () => {
     const config = createElectronBuilderConfig(localUnsignedPackageEnvironment({ PATH: '/usr/bin' }), 'linux', 'x64')
     expect(config.extraMetadata).toMatchObject({ dshDesktopUpdateChannel: 'stable' })
+  })
+
+  it('ships the Linux icon set in standard hicolor sizes', () => {
+    const directory = fileURLToPath(new URL('../resources/linux-icons', import.meta.url))
+    const config = createElectronBuilderConfig(localUnsignedPackageEnvironment({ PATH: '/usr/bin' }), 'linux', 'x64')
+    expect(config.linux.icon).toBe(directory)
+    for (const size of [16, 22, 24, 32, 36, 48, 64, 72, 96, 128, 192, 256, 512, 1024]) {
+      const file = join(directory, `${size}x${size}.png`)
+      expect(existsSync(file)).toBe(true)
+      const png = readFileSync(file)
+      expect(png.readUInt32BE(16)).toBe(size)
+      expect(png.readUInt32BE(20)).toBe(size)
+    }
   })
 })

@@ -38,6 +38,23 @@ export interface DesktopElectronBuilderConfig {
       readonly signingHashAlgorithms: readonly string[]
     }
   }
+  readonly linux: {
+    readonly icon: string
+    readonly executableName: string
+    readonly executableArgs: readonly string[]
+    readonly syncDesktopName: boolean
+    readonly category: string
+    readonly maintainer: string
+    readonly synopsis: string
+    readonly target: readonly string[]
+  }
+  readonly deb: {
+    readonly depends: readonly string[]
+  }
+  readonly rpm: {
+    readonly packageName: string
+    readonly depends: readonly string[]
+  }
   readonly nsis: {
     readonly uninstallDisplayName: '${productName}'
     readonly include: string

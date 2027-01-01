@@ -4,5 +4,5 @@ contact_links:
     url: https://github.com/deepseek-ai/deepseek-harness/discussions
     about: This repository only owns the Linux packaging layer. Report upstream behaviour upstream.
   - name: Usage questions and release announcements
-    url: https://github.com/butterpurse-dot/deepseek-harness-linux/discussions
+    url: https://github.com/shenmo7192/deepseek-harness-linux/discussions
     about: Ask for help or follow release notes in Discussions.

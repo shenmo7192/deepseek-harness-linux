@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Install DeepSeek Harness for Linux from GitHub Releases.
 #
-#   curl -fsSL https://github.com/butterpurse-dot/deepseek-harness-linux/releases/latest/download/install-linux.sh | bash
+#   curl -fsSL https://github.com/shenmo7192/deepseek-harness-linux/releases/latest/download/install-linux.sh | bash
 #
 # Options:
 #   --version <tag>   install a specific release tag (default: newest release)
@@ -11,7 +11,7 @@
 #   --force           reinstall even when the installed copy is current
 set -euo pipefail
 
-REPO="butterpurse-dot/deepseek-harness-linux"
+REPO="shenmo7192/deepseek-harness-linux"
 PREFIX="${PREFIX:-$HOME/.local}"
 VERSION=""
 MODE="install"
@@ -121,7 +121,7 @@ printf '%s\n' "$tag" > "$version_file"
 printf '%s\n' "$appimage_hash" > "$hash_file"
 
 curl -fsSL -o "$PREFIX/share/icons/hicolor/512x512/apps/deepseek-harness.png" \
-  "https://raw.githubusercontent.com/$REPO/$tag/apps/desktop/resources/icon.png" || true
+  "https://raw.githubusercontent.com/$REPO/$tag/apps/desktop/resources/linux-icons/512x512.png" || true
 
 desktop_exec="$PREFIX/bin/deepseek-harness"
 cat > "$PREFIX/share/applications/deepseek-harness.desktop" <<EOF
@@ -134,7 +134,7 @@ Icon=deepseek-harness
 Terminal=false
 Categories=Development;
 StartupNotify=true
-StartupWMClass=dsh-desktop
+StartupWMClass=deepseek-harness
 MimeType=x-scheme-handler/dsh;
 EOF
 

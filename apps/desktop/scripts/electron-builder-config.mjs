@@ -275,12 +275,12 @@ export function createElectronBuilderConfig(
         'libatspi2.0-0', 'libuuid1', 'libsecret-1-0', 'libasound2t64 | libasound2'],
     },
     linux: {
-      icon: fileURLToPath(new URL('../resources/icon.png', import.meta.url)),
+      icon: fileURLToPath(new URL('../resources/linux-icons', import.meta.url)),
       executableName: 'deepseek-harness',
       executableArgs: [],
       syncDesktopName: true,
       category: 'Development',
-      maintainer: 'Infinite Foundation <butterpurse@gmail.com>',
+      maintainer: 'shenmo <jifengshenmo@outlook.com>',
       synopsis: 'DeepSeek Harness desktop client',
       target: ['AppImage', 'deb', 'tar.gz', 'rpm'],
     },
@@ -299,7 +299,7 @@ export function createElectronBuilderConfig(
     detectUpdateChannel: false,
     publish: update === undefined
       ? (packagesLinux
-        ? [{ provider: 'github', owner: 'butterpurse-dot', repo: 'deepseek-harness-linux', releaseType: 'draft' }]
+        ? [{ provider: 'github', owner: 'shenmo7192', repo: 'deepseek-harness-linux', releaseType: 'draft' }]
         : null)
       : [{ provider: 'generic', url: update.publicUrl, channel: update.channel }],
   }

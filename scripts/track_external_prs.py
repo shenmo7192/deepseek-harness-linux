@@ -16,7 +16,7 @@ import urllib.request
 
 API = "https://api.github.com"
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
-REPO = os.environ.get("GITHUB_REPOSITORY", "butterpurse-dot/deepseek-harness-linux")
+REPO = os.environ.get("GITHUB_REPOSITORY", "shenmo7192/deepseek-harness-linux")
 AUTHOR = os.environ.get("TRACK_AUTHOR", "butterpurse-dot")
 ISSUE_TITLE = "External PR review queue"
 ISSUE_LABEL = "external-pr"

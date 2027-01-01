@@ -321,7 +321,7 @@ function createWindow(preload: string, show = false, primary = false): BrowserWi
       acceptFirstMouse: true,
     } : {}),
     ...(process.platform === 'linux' ? {
-      icon: join(app.getAppPath(), 'resources', 'icon.png'),
+      icon: app.isPackaged ? join(process.resourcesPath, 'icon.png') : join(app.getAppPath(), 'resources', 'icon.png'),
     } : {}),
     webPreferences: {
       preload,
@@ -425,7 +425,6 @@ function createWindow(preload: string, show = false, primary = false): BrowserWi
 }
 
 async function main(): Promise<void> {
-  if (process.platform === 'linux') app.setDesktopName('dsh-desktop.desktop')
   const manifest: unknown = JSON.parse(await readFile(join(app.getAppPath(), 'package.json'), 'utf8'))
   const defaultChannel = typeof manifest === 'object' && manifest !== null
     && 'dshDesktopUpdateChannel' in manifest && manifest.dshDesktopUpdateChannel === 'develop' ? 'develop' : 'stable'
